@@ -1,0 +1,51 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "codeHunt": {
+      "$room": {
+        ".validate": "$room.matches(/^[A-Z]{5}$/)",
+        ".read": true,
+        ".write": true,
+        "meta": {
+          "team": {
+            ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 20)"
+          }
+        },
+        "players": {
+          "$pid": {
+            "name": {
+              ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 14)"
+            }
+          }
+        }
+      }
+    },
+
+    "codeHuntBoard": {
+      ".read": true,
+      ".indexOn": ["left"],
+      "$id": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['team','left','n','ts']) && newData.child('team').isString() && newData.child('team').val().length <= 20 && newData.child('left').isNumber() && newData.child('left').val() >= 0 && newData.child('left').val() <= 50 && newData.child('n').isNumber() && newData.child('n').val() >= 2 && newData.child('n').val() <= 4"
+      }
+    },
+
+    "codeHuntScores": {
+      ".read": false,
+      "$id": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['ts','room','won'])"
+      }
+    },
+
+    "codeHuntPlayerLog": {
+      ".read": false,
+      "$id": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['ts','name','room']) && newData.child('name').isString() && newData.child('name').val().length <= 30"
+      }
+    }
+  }
+}
